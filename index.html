@@ -119,3 +119,105 @@ render();
 </script>
 </body>
 </html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://hnxsbuoyixjmjsppgznh.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_mD8oqJYH797IFfdNXGlTlg_IrWv8TqL';
+  const ADMIN_DISCORD_ID = '1425314528819941407';
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const panel = document.createElement('div');
+  panel.style.cssText = `
+    position:fixed;z-index:99999;right:12px;top:12px;
+    background:#0b1510;border:1px solid #36e879;
+    border-radius:12px;padding:12px;color:#edf7ef;
+    font:13px Arial;max-width:310px;box-shadow:0 5px 25px #000;
+  `;
+
+  panel.innerHTML = `
+    <div style="font-weight:bold;margin-bottom:8px">
+      LA FONDA · ACCESO
+    </div>
+    <div id="lf-auth-status">Comprobando sesión...</div>
+    <button id="lf-login" style="display:none;margin-top:10px;padding:9px;background:#36e879;border:0;border-radius:7px;font-weight:bold">
+      Iniciar sesión con Discord
+    </button>
+    <button id="lf-logout" style="display:none;margin-top:10px;padding:9px;background:#263b2d;color:white;border:0;border-radius:7px">
+      Cerrar sesión
+    </button>
+  `;
+
+  document.body.appendChild(panel);
+
+  const status = panel.querySelector('#lf-auth-status');
+  const login = panel.querySelector('#lf-login');
+  const logout = panel.querySelector('#lf-logout');
+
+  login.onclick = async () => {
+    status.textContent = 'Abriendo Discord...';
+
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'discord',
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) status.textContent = 'Error: ' + error.message;
+  };
+
+  logout.onclick = async () => {
+    await client.auth.signOut();
+    location.reload();
+  };
+
+  async function checkSession() {
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+      status.textContent = 'Debes iniciar sesión.';
+      login.style.display = 'inline-block';
+      logout.style.display = 'none';
+      return;
+    }
+
+    const user = data.user;
+    const discordId = user.user_metadata?.provider_id;
+
+    login.style.display = 'none';
+    logout.style.display = 'inline-block';
+
+    if (discordId !== ADMIN_DISCORD_ID) {
+      status.textContent =
+        'Sesión iniciada, pero esta cuenta no es el administrador principal.';
+      return;
+    }
+
+    const { data: admin, error: adminError } = await client
+      .from('platform_admins')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (adminError) {
+      status.textContent = 'No se pudo comprobar el permiso. Revisa RLS.';
+      return;
+    }
+
+    status.textContent = admin
+      ? 'Administrador principal verificado.'
+      : 'Discord verificado. Falta registrar el permiso de administrador en Supabase.';
+  }
+
+  await checkSession();
+
+  client.auth.onAuthStateChange(() => {
+    setTimeout(checkSession, 0);
+  });
+})();
+ </script>
