@@ -187,11 +187,9 @@ render();
     }
 
     const user = data.user;
-    const discordId = user.user_metadata?.provider_id;
+const discordId = user.user_metadata?.provider_id;
 
-    login.style.display = 'none';
-login.remove();
-    logout.style.display = 'inline-block';
+panel.remove();
 
     if (discordId !== ADMIN_DISCORD_ID) {
       status.textContent =
