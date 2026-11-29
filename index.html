@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>La Fonda Colombiana RP | Organizaciones</title>
+<style>
+:root{--bg:#050907;--panel:#0b1510;--panel2:#101e16;--line:#1d3828;--green:#36e879;--muted:#91a99a;--text:#edf7ef;--danger:#ff6262;--gold:#d7c27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#153b25 0,transparent 38%),linear-gradient(135deg,#050907,#08120c 55%,#050907);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#07100b;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 24px}.mark{width:43px;height:43px;border:1px solid #328c54;border-radius:14px;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:19px;box-shadow:0 0 22px #36e87922}.brand b{display:block;letter-spacing:1.3px;font-size:13px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}.navlabel{color:#5d7967;font-size:10px;letter-spacing:2px;padding:15px 10px 7px}.nav{width:100%;border:0;background:transparent;color:#a8bbae;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav:hover,.nav.active{background:#12251a;color:var(--green)}.nav .ico{width:20px;text-align:center}.sidefoot{position:absolute;bottom:20px;left:20px;right:20px;color:#688171;font-size:11px;border-top:1px solid var(--line);padding-top:14px}
+main{padding:28px clamp(16px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:27px}.eyebrow{font-size:10px;color:var(--green);letter-spacing:2.5px;text-transform:uppercase}.top h1{margin:4px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-1px}.top p{margin:0;color:var(--muted);font-size:13px}.status{border:1px solid var(--line);background:#0b1710;border-radius:30px;padding:8px 13px;color:#b5c9bb;font-size:12px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;background:var(--gold);border-radius:50%;margin-right:7px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.panel,.tile{background:linear-gradient(145deg,#0e1b13,#09120d);border:1px solid var(--line);border-radius:15px}.stat{padding:17px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:26px;margin:5px 0;color:#f2fff4}.stat span{font-size:11px;color:var(--green)}.panel{padding:20px;margin-top:16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:4px}.btn{border:1px solid #2b7144;background:#14301e;color:var(--green);padding:9px 13px;border-radius:9px;font-weight:650;font-size:12px}.btn:hover{background:#1b472c}.btn.primary{background:var(--green);color:#06100a;border-color:var(--green)}.btn.ghost{background:transparent;color:#c1d3c6;border-color:var(--line)}.btn.danger{border-color:#733737;background:#2a1111;color:#ff9999}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{overflow:hidden}.tileimg{height:120px;background:linear-gradient(135deg,#123b24,#08110c);display:grid;place-items:center;font-size:36px;color:#4ade80;position:relative}.tileimg img{width:100%;height:100%;object-fit:cover}.tilebody{padding:14px}.tilebody h3{font-size:14px;margin:0 0 4px}.tilebody p{font-size:11px;color:var(--muted);margin:0 0 12px}.tag{font-size:10px;color:#8df5ae;border:1px solid #28563a;border-radius:20px;padding:4px 8px;display:inline-block}.empty{padding:30px;text-align:center;border:1px dashed #294333;border-radius:12px;color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#a8c0af}.field input,.field select,.field textarea{width:100%;background:#07100b;border:1px solid #284232;border-radius:9px;color:var(--text);padding:10px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}.field textarea{min-height:80px;resize:vertical}.preview{width:100%;max-height:180px;object-fit:cover;border:1px solid var(--line);border-radius:10px;display:none}.mapframe{width:100%;height:430px;border:1px solid var(--line);border-radius:12px;background:#07100b}.note{font-size:11px;color:#8ca493;line-height:1.6}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid #1a3022;white-space:nowrap}th{color:#8ca493;font-weight:600}.hidden{display:none!important}.toast{position:fixed;right:18px;bottom:18px;background:#15331f;border:1px solid #328c54;color:#dffff0;padding:12px 16px;border-radius:10px;box-shadow:0 12px 40px #0008;z-index:10;font-size:13px}.mobiletop{display:none}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.sidebar{height:auto;position:relative;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px 6px 10px}.sidefoot,.navlabel{display:none}.navs{display:flex;overflow:auto;gap:4px;padding-bottom:3px}.nav{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.nav .ico{width:auto}main{padding:20px 14px}.top{align-items:flex-start}.status{font-size:10px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.mapframe{height:330px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">LF</div><div><b>LA FONDA COLOMBIANA</b><small>ROLEPLAY · CONTROL CENTRAL</small></div></div>
+  <div class="navlabel">PLATAFORMA</div>
+  <div class="navs">
+    <button class="nav active" data-page="inicio"><span class="ico">⌂</span>Resumen</button>
+    <button class="nav" data-page="organizaciones"><span class="ico">◈</span>Organizaciones</button>
+    <button class="nav" data-page="inventario"><span class="ico">▤</span>Inventarios</button>
+    <button class="nav" data-page="territorios"><span class="ico">⌖</span>Territorios</button>
+    <button class="nav" data-page="caletas"><span class="ico">▣</span>Caletas</button>
+    <button class="nav" data-page="miembros"><span class="ico">♙</span>Miembros y rangos</button>
+  </div>
+  <div class="navlabel">ADMINISTRACIÓN</div>
+  <div class="navs">
+    <button class="nav" data-page="editor"><span class="ico">⚙</span>Editor de contenido</button>
+    <button class="nav" data-page="mapa"><span class="ico">▧</span>Mapa de Liberty County</button>
+    <button class="nav" data-page="config"><span class="ico">⌘</span>Conexiones</button>
+  </div>
+  <div class="sidefoot">LA FONDA RP · BUILD INICIAL<br><span style="color:#36e879">●</span> Prototipo de interfaz</div>
+</aside>
+<main>
+  <header class="top"><div><div class="eyebrow">CENTRO DE OPERACIONES</div><h1 id="pageTitle">Resumen general</h1><p id="pageDesc">Administración de organizaciones y sistemas del servidor.</p></div><div class="status"><span class="dot"></span>Modo de configuración inicial</div></header>
+  <section id="inicio" class="page">
+    <div class="grid">
+      <div class="stat"><small>ORGANIZACIONES</small><strong id="countOrgs">0</strong><span>Registradas en este navegador</span></div>
+      <div class="stat"><small>ÍTEMS DE INVENTARIO</small><strong id="countItems">0</strong><span>Catálogo inicial</span></div>
+      <div class="stat"><small>TERRITORIOS</small><strong id="countTerr">0</strong><span>Control territorial RP</span></div>
+      <div class="stat"><small>CALEТAS / TERRENOS</small><strong id="countCal">0</strong><span>Espacios configurados</span></div>
+    </div>
+    <div class="panel"><div class="panelhead"><div><h2>Bienvenido al centro de control</h2><div class="sub">Una base visual para administrar los sistemas de La Fonda Colombiana RP.</div></div><span class="tag">VISTA INICIAL</span></div>
+      <div class="cards">
+        <div class="tile"><div class="tileimg">◈</div><div class="tilebody"><h3>Organizaciones</h3><p>Crea fichas, asigna categoría, logo y rol de Discord.</p><button class="btn" onclick="go('organizaciones')">Administrar</button></div></div>
+        <div class="tile"><div class="tileimg">▤</div><div class="tilebody"><h3>Inventarios</h3><p>Define objetos ficticios, imágenes, categorías y cantidades.</p><button class="btn" onclick="go('inventario')">Administrar</button></div></div>
+        <div class="tile"><div class="tileimg">⌖</div><div class="tilebody"><h3>Mapa y territorios</h3><p>Prepara el mapa, propietarios y zonas de roleplay.</p><button class="btn" onclick="go('mapa')">Abrir mapa</button></div></div>
+      </div>
+    </div>
+    <div class="panel"><h2>Próximas conexiones</h2><p class="note">La interfaz se puede publicar como primer paso. Para que los datos sean compartidos entre usuarios y dispositivos, el siguiente paso será conectar autenticación, tablas y almacenamiento de Supabase, además de configurar las funciones seguras del bot y de ER:LC.</p></div>
+  </section>
+  <section id="organizaciones" class="page hidden">
+    <div class="panel"><div class="panelhead"><div><h2>Organizaciones registradas</h2><div class="sub">Fichas de las organizaciones del servidor.</div></div><button class="btn primary" onclick="showForm('orgForm')">＋ Nueva organización</button></div><div id="orgList" class="cards"></div></div>
+    <div id="orgForm" class="panel hidden"><div class="panelhead"><h2>Crear organización</h2><button class="btn ghost" onclick="hideForm('orgForm')">Cerrar</button></div><form class="formgrid" onsubmit="saveOrg(event)">
+      <div class="field"><label>Nombre</label><input id="orgName" required placeholder="Nombre de la organización"></div>
+      <div class="field"><label>Categoría</label><select id="orgType"><option>Banda</option><option>Pandilla</option><option>Guerrilla</option><option>Paramilitares</option><option>Cartel</option><option>Mafia</option></select></div>
+      <div class="field"><label>ID del rol de Discord</label><input id="orgRole" placeholder="ID del rol"></div>
+      <div class="field"><label>Imagen / logo</label><input id="orgImage" type="file" accept="image/*" onchange="previewFile(this,'orgPreview')"><img id="orgPreview" class="preview"></div>
+      <div class="field full"><label>Descripción</label><textarea id="orgDesc" placeholder="Descripción visible en la ficha"></textarea></div>
+      <div class="field full"><button class="btn primary">Guardar organización</button></div>
+    </form></div>
+  </section>
+  <section id="inventario" class="page hidden">
+    <div class="panel"><div class="panelhead"><div><h2>Catálogo de inventario</h2><div class="sub">Objetos ficticios y equipamiento de roleplay.</div></div><button class="btn primary" onclick="showForm('itemForm')">＋ Agregar ítem</button></div><div id="itemList" class="cards"></div></div>
+    <div id="itemForm" class="panel hidden"><div class="panelhead"><h2>Nuevo ítem</h2><button class="btn ghost" onclick="hideForm('itemForm')">Cerrar</button></div><form class="formgrid" onsubmit="saveItem(event)">
+      <div class="field"><label>Nombre del objeto</label><input id="itemName" required></div><div class="field"><label>Categoría</label><select id="itemCat"><option>Recursos</option><option>Objetos</option><option>Equipamiento</option><option>Materiales</option><option>Personalizado</option></select></div>
+      <div class="field"><label>Cantidad inicial</label><input id="itemQty" type="number" min="0" value="0"></div><div class="field"><label>Imagen</label><input id="itemImage" type="file" accept="image/*" onchange="previewFile(this,'itemPreview')"><img id="itemPreview" class="preview"></div>
+      <div class="field full"><label>Descripción</label><textarea id="itemDesc"></textarea></div><div class="field full"><button class="btn primary">Guardar ítem</button></div>
+    </form></div>
+  </section>
+  <section id="territorios" class="page hidden"><div class="panel"><div class="panelhead"><div><h2>Territorios</h2><div class="sub">Registro de zonas y propietarios dentro del mapa de juego.</div></div><button class="btn primary" onclick="showForm('terrForm')">＋ Nuevo territorio</button></div><div id="terrList"></div></div>
+    <div id="terrForm" class="panel hidden"><div class="panelhead"><h2>Registrar territorio</h2><button class="btn ghost" onclick="hideForm('terrForm')">Cerrar</button></div><form class="formgrid" onsubmit="saveTerr(event)"><div class="field"><label>Nombre de la zona</label><input id="terrName" required></div><div class="field"><label>Organización propietaria</label><input id="terrOwner" placeholder="Nombre de organización"></div><div class="field"><label>Color del territorio</label><input id="terrColor" type="color" value="#36e879"></div><div class="field full"><label>Notas / reglas RP</label><textarea id="terrNotes"></textarea></div><div class="field full"><button class="btn primary">Guardar territorio</button></div></form></div>
+  </section>
+  <section id="caletas" class="page hidden"><div class="panel"><div class="panelhead"><div><h2>Caletas y terrenos</h2><div class="sub">Espacios de actividad ficticia dentro del servidor, con límites y descansos configurables.</div></div><button class="btn primary" onclick="showForm('calForm')">＋ Nueva caleta</button></div><div id="calList" class="cards"></div></div>
+    <div id="calForm" class="panel hidden"><div class="panelhead"><h2>Crear caleta / terreno</h2><button class="btn ghost" onclick="hideForm('calForm')">Cerrar</button></div><form class="formgrid" onsubmit="saveCal(event)"><div class="field"><label>Nombre</label><input id="calName" required></div><div class="field"><label>Organización asignada</label><input id="calOrg"></div><div class="field"><label>Capacidad</label><input id="calCap" type="number" min="0" value="100"></div><div class="field"><label>Usos semanales máximos</label><input id="calUses" type="number" min="0" value="5"></div><div class="field"><label>Descanso (horas)</label><input id="calRest" type="number" min="0" value="48"></div><div class="field"><label>Imagen del lugar</label><input id="calImage" type="file" accept="image/*" onchange="previewFile(this,'calPreview')"><img id="calPreview" class="preview"></div><div class="field full"><button class="btn primary">Guardar caleta</button></div></form></div>
+  </section>
+  <section id="miembros" class="page hidden"><div class="panel"><h2>Miembros y rangos</h2><p class="note">Este módulo se conectará con las cuentas y roles de Discord. Los nuevos usuarios quedarán como solicitantes hasta que un administrador los contrate y asigne permisos.</p><div class="empty">La gestión de miembros se habilitará al conectar Supabase Auth y el bot de Discord.</div></div></section>
+  <section id="editor" class="page hidden"><div class="panel"><h2>Editor general de contenido</h2><p class="sub">Personaliza el nombre, bienvenida y avisos que verá la comunidad.</p><form class="formgrid" onsubmit="saveContent(event)"><div class="field"><label>Nombre de la plataforma</label><input id="siteName" value="LA FONDA COLOMBIANA RP"></div><div class="field"><label>Texto de bienvenida</label><input id="welcome" value="Centro de operaciones de organizaciones"></div><div class="field full"><label>Anuncio principal</label><textarea id="announcement" placeholder="Escribe un anuncio para el servidor..."></textarea></div><div class="field full"><button class="btn primary">Guardar contenido en este navegador</button></div></form><p class="note">En esta primera versión los cambios se guardan localmente. Después pasarán a Supabase para que todos los usuarios vean las mismas modificaciones.</p></div></section>
+  <section id="mapa" class="page hidden"><div class="panel"><div class="panelhead"><div><h2>Mapa de Liberty County</h2><div class="sub">Base cartográfica de la comunidad ER:LC; no es un mapa oficial integrado por la API.</div></div><a class="btn" href="https://erlc.one/" target="_blank" rel="noopener">Abrir editor de mapa ↗</a></div>
+    <iframe class="mapframe" src="https://erlc.one/" title="Mapa comunitario de ERLC" loading="lazy"></iframe>
+    <p class="note">Puedes usar ERLC.One para consultar el mapa y exportar una imagen de alta resolución. También puedes subir una captura o exportación propia aquí para usarla como fondo de territorios. El mapa es un recurso comunitario independiente y no está afiliado oficialmente a ER:LC.</p>
+    <div class="field"><label>Subir imagen del mapa (vista previa local)</label><input type="file" accept="image/*" onchange="previewFile(this,'mapPreview')"><img id="mapPreview" class="preview"></div>
+  </div></section>
+  <section id="config" class="page hidden"><div class="panel"><h2>Conexiones del proyecto</h2><div class="tablewrap"><table><tr><th>SERVICIO</th><th>REFERENCIA</th><th>ESTADO</th></tr><tr><td>Supabase</td><td>hnxsbuoyixjmjsppgznh.supabase.co</td><td><span class="tag">Pendiente de configurar</span></td></tr><tr><td>GitHub</td><td>web-Ilegal-LF-RP</td><td><span class="tag">Repositorio recibido</span></td></tr><tr><td>Discord</td><td>1563714573544988683</td><td><span class="tag">ID recibido</span></td></tr><tr><td>Wispbyte</td><td>Bot alojado</td><td><span class="tag">Pendiente de integración</span></td></tr><tr><td>ER:LC API</td><td>Acceso indicado por el administrador</td><td><span class="tag">Falta configurar secreto seguro</span></td></tr></table></div><p class="note">No introduzcas claves privadas en este archivo. La Server Key de ER:LC, el token de Discord y la clave service_role de Supabase deben guardarse en variables de entorno del backend, nunca en el navegador ni en GitHub.</p></div></section>
+  <footer class="note" style="padding:24px 4px;text-align:center">LA FONDA COLOMBIANA RP · INTERFAZ INICIAL · SISTEMA DE ROLEPLAY</footer>
+</main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const keys={orgs:'lf_orgs_demo',items:'lf_items_demo',territories:'lf_territories_demo',caletas:'lf_caletas_demo',content:'lf_content_demo'};
+const read=k=>JSON.parse(localStorage.getItem(keys[k])||'[]');
+const write=(k,v)=>{localStorage.setItem(keys[k],JSON.stringify(v));render();};
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2600)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let titles={inicio:['Resumen general','Administración de organizaciones y sistemas del servidor.'],organizaciones:['Organizaciones','Crea y organiza las facciones del roleplay.'],inventario:['Inventarios','Catálogo de objetos y equipamiento ficticio.'],territorios:['Territorios','Zonas, propietarios e historial de roleplay.'],caletas:['Caletas y terrenos','Capacidad, asignaciones y descansos.'],miembros:['Miembros y rangos','Contrataciones y permisos de acceso.'],editor:['Editor de contenido','Personaliza los textos de la plataforma.'],mapa:['Mapa de Liberty County','Consulta y prepara el mapa de juego.'],config:['Conexiones','Estado de las plataformas externas.']};document.getElementById('pageTitle').textContent=titles[p][0];document.getElementById('pageDesc').textContent=titles[p][1]}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function showForm(id){document.getElementById(id).classList.remove('hidden')}function hideForm(id){document.getElementById(id).classList.add('hidden')}
+function previewFile(input,id){let f=input.files[0],img=document.getElementById(id);if(!f)return;if(f.size>1500000){toast('Para la prueba usa imágenes de menos de 1.5 MB.');input.value='';return}let r=new FileReader();r.onload=()=>{img.src=r.result;img.style.display='block';img.dataset.data=r.result};r.readAsDataURL(f)}
+function imageVal(id){return document.getElementById(id+'Preview')?.dataset.data||''}
+function saveOrg(e){e.preventDefault();let a=read('orgs');a.push({id:Date.now(),name:orgName.value,type:orgType.value,role:orgRole.value,desc:orgDesc.value,image:imageVal('org')});write('orgs',a);e.target.reset();hideForm('orgForm');toast('Organización guardada en este navegador.')}
+function saveItem(e){e.preventDefault();let a=read('items');a.push({id:Date.now(),name:itemName.value,cat:itemCat.value,qty:+itemQty.value,desc:itemDesc.value,image:imageVal('item')});write('items',a);e.target.reset();hideForm('itemForm');toast('Ítem agregado al catálogo local.')}
+function saveTerr(e){e.preventDefault();let a=read('territories');a.push({id:Date.now(),name:terrName.value,owner:terrOwner.value,color:terrColor.value,notes:terrNotes.value});write('territories',a);e.target.reset();hideForm('terrForm');toast('Territorio registrado localmente.')}
+function saveCal(e){e.preventDefault();let a=read('caletas');a.push({id:Date.now(),name:calName.value,org:calOrg.value,cap:+calCap.value,uses:+calUses.value,rest:+calRest.value,image:imageVal('cal')});write('caletas',a);e.target.reset();hideForm('calForm');toast('Caleta guardada localmente.')}
+function saveContent(e){e.preventDefault();localStorage.setItem(keys.content,JSON.stringify({name:siteName.value,welcome:welcome.value,announcement:announcement.value}));toast('Contenido guardado en este navegador.')}
+function remove(k,id){if(!confirm('¿Seguro que deseas eliminar este registro?'))return;write(k,read(k).filter(x=>x.id!==id));toast('Registro eliminado.')}
+function card(x,emoji,meta,k){return `<article class="tile"><div class="tileimg">${x.image?`<img src="${x.image}" alt="">`:emoji}</div><div class="tilebody"><h3>${esc(x.name)}</h3><p>${esc(meta)}</p><span class="tag">${esc(x.type||x.cat||'REGISTRO')}</span><div style="margin-top:12px"><button class="btn danger" onclick="remove('${k}',${x.id})">Eliminar</button></div></div></article>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let o=read('orgs'),i=read('items'),t=read('territories'),c=read('caletas');countOrgs.textContent=o.length;countItems.textContent=i.length;countTerr.textContent=t.length;countCal.textContent=c.length;
+orgList.innerHTML=o.length?o.map(x=>card(x,'◈',x.type+' · '+(x.desc||'Sin descripción'),'orgs')).join(''):'<div class="empty">Todavía no hay organizaciones. Usa “Nueva organización” para crear la primera.</div>';
+itemList.innerHTML=i.length?i.map(x=>card(x,'▤',x.cat+' · Cantidad: '+x.qty,'items')).join(''):'<div class="empty">No hay ítems. Agrega objetos ficticios para iniciar el catálogo.</div>';
+terrList.innerHTML=t.length?`<div class="tablewrap"><table><tr><th>ZONA</th><th>PROPIETARIO</th><th>COLOR</th><th>ACCIÓN</th></tr>${t.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.owner||'Sin asignar')}</td><td><span style="color:${x.color}">●</span> ${x.color}</td><td><button class="btn danger" onclick="remove('territories',${x.id})">Eliminar</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Aún no hay territorios registrados.</div>';
+calList.innerHTML=c.length?c.map(x=>card(x,'▣',x.org+' · Capacidad '+x.cap+' · '+x.uses+' usos/semana','caletas')).join(''):'<div class="empty">No hay caletas configuradas.</div>';
+}
+render();
+</script>
+</body>
+</html>
