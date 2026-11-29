@@ -190,6 +190,7 @@ render();
     const discordId = user.user_metadata?.provider_id;
 
     login.style.display = 'none';
+login.remove();
     logout.style.display = 'inline-block';
 
     if (discordId !== ADMIN_DISCORD_ID) {
